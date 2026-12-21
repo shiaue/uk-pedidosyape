@@ -44,5 +44,12 @@
     title="PedidosUK admin"
     allow="clipboard-write"
     onload="document.getElementById('loading').classList.add('done')"></iframe>
+  <script>
+    // /admin?order=UK-0001 (link in the Slack order message) opens that order.
+    (function () {
+      var o = (new URLSearchParams(location.search).get('order') || '').toUpperCase();
+      if (/^UK-\d{1,6}$/.test(o)) { var f = document.querySelector('iframe'); f.src = f.src + '&order=' + encodeURIComponent(o); }
+    })();
+  </script>
 </body>
 </html>
